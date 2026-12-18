@@ -14,13 +14,14 @@ build_property.ProjectTypeGuids =
 build_property.InvariantGlobalization = false
 build_property.PlatformNeutralAssembly = 
 build_property.EnforceExtendedAnalyzerRules = 
+build_property.EntryPointFilePath = 
 build_property._SupportedPlatformList = browser
 build_property.RootNamespace = PmSTools_WASM
 build_property.RootNamespace = PmSTools_WASM
 build_property.ProjectDir = /mnt/e6bd685b-f931-4b61-8806-5cb11171222b/Github/PmSTools_WASM/PmSTools_WASM/
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = false
-build_property.RazorLangVersion = 9.0
+build_property.RazorLangVersion = 10.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
 build_property.MSBuildProjectDirectory = /mnt/e6bd685b-f931-4b61-8806-5cb11171222b/Github/PmSTools_WASM/PmSTools_WASM
@@ -59,6 +60,14 @@ build_metadata.AdditionalFiles.CssScope = b-owt3epk5gd
 [/mnt/e6bd685b-f931-4b61-8806-5cb11171222b/Github/PmSTools_WASM/PmSTools_WASM/Pages/Code2Barcode.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQ29kZTJCYXJjb2RlLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-qgaegzj5sn
+
+[/mnt/e6bd685b-f931-4b61-8806-5cb11171222b/Github/PmSTools_WASM/PmSTools_WASM/Pages/CodeSaverSaved.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQ29kZVNhdmVyU2F2ZWQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-6ld1dxthap
+
+[/mnt/e6bd685b-f931-4b61-8806-5cb11171222b/Github/PmSTools_WASM/PmSTools_WASM/Pages/CodeSaverScanner.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQ29kZVNhdmVyU2Nhbm5lci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-4chot90dew
 
 [/mnt/e6bd685b-f931-4b61-8806-5cb11171222b/Github/PmSTools_WASM/PmSTools_WASM/Pages/FindAddress.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXMvRmluZEFkZHJlc3MucmF6b3I=

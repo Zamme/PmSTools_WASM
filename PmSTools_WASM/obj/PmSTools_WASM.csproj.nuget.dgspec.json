@@ -20,11 +20,11 @@
           "net10.0"
         ],
         "sources": {
-          "/home/zamme/Downloads/dotnet-sdk-10.0.101-linux-x64/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net10.0": {
+            "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {}
           }
@@ -39,16 +39,17 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
+          "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
             "Microsoft.AspNetCore.App.Internal.Assets": {
               "suppressParent": "All",
               "target": "Package",
-              "version": "[10.0.1, )",
+              "version": "[10.0.16, )",
               "autoReferenced": true
             },
             "Microsoft.AspNetCore.Components.WebAssembly": {
@@ -60,21 +61,20 @@
               "target": "Package",
               "version": "[10.0.1, )"
             },
-            "Microsoft.DotNet.HotReload.WebAssembly.Browser": {
+            "Microsoft.Extensions.Validation": {
               "target": "Package",
-              "version": "[10.0.101, )",
-              "autoReferenced": true
+              "version": "[10.0.16, )"
             },
             "Microsoft.NET.ILLink.Tasks": {
               "suppressParent": "All",
               "target": "Package",
-              "version": "[10.0.1, )",
+              "version": "[10.0.16, )",
               "autoReferenced": true
             },
             "Microsoft.NET.Sdk.WebAssembly.Pack": {
               "suppressParent": "All",
               "target": "Package",
-              "version": "[10.0.4, )",
+              "version": "[10.0.16, )",
               "autoReferenced": true
             }
           },
@@ -91,12 +91,8 @@
           "warn": true,
           "downloadDependencies": [
             {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[10.0.4, 10.0.4]"
-            },
-            {
               "name": "Microsoft.NETCore.App.Runtime.Mono.browser-wasm",
-              "version": "[10.0.4, 10.0.4]"
+              "version": "[10.0.16, 10.0.16]"
             }
           ],
           "frameworkReferences": {
@@ -104,7 +100,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/home/zamme/Downloads/dotnet-sdk-10.0.101-linux-x64/sdk/10.0.101/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/home/zamme/.local/share/dotnetup/dotnet/sdk/10.0.405/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

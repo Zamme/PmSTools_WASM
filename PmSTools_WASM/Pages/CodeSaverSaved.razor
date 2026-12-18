@@ -1,0 +1,142 @@
+@page "/codesaver/saved"
+@page "/CodisGuardats"
+@inject IJSRuntime JS
+
+<PageTitle>CodeSaver</PageTitle>
+
+<div class="saved-codes-container">
+    <h1>Veure Guardats</h1>
+
+    @if (isLoading)
+    {
+        <p>Carregant codis guardats...</p>
+    }
+    else if (!savedCodes.Any())
+    {
+        <p>No hi ha codis guardats encara.</p>
+    }
+    else
+    {
+        <div class="actions-bar">
+            <button class="btn btn-danger btn-sm" @onclick="DeleteAllCodesAsync">Borrar tots</button>
+        </div>
+        <div class="saved-codes-list">
+            @foreach (var savedCodeGroup in savedCodeGroups)
+            {
+                <section class="saved-code-group">
+                    @if (savedCodeGroup.Count > 1)
+                    {
+                        <header class="saved-code-group-header">
+                            <span class="saved-code-group-badge">@savedCodeGroup.Count codis de la mateixa detecció</span>
+                        </header>
+                    }
+                    <div class="saved-code-group-items">
+                        @foreach (var savedCode in savedCodeGroup)
+                        {
+                            <article class="saved-code-card">
+                                <h2>@savedCode.NumericValue</h2>
+                                <img src="@savedCode.BarcodeDataUrl" alt="@($"Codi de barres {savedCode.NumericValue}")" />
+                                <p class="saved-code-date">Guardat: @FormatSavedDate(savedCode.SavedAt)</p>
+                                <button class="btn btn-danger btn-sm" @onclick="() => DeleteCodeAsync(savedCode.NumericValue)">Borrar</button>
+                            </article>
+                        }
+                    </div>
+                </section>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    private readonly List<SavedCodeItem> savedCodes = [];
+    private readonly List<SavedCodeGroup> savedCodeGroups = [];
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadSavedCodesAsync();
+    }
+
+    private async Task LoadSavedCodesAsync()
+    {
+        try
+        {
+            var codes = await JS.InvokeAsync<List<SavedCodeItem>>("codeSaverSavedCodes.getCodes");
+            savedCodes.Clear();
+            savedCodes.AddRange(codes.Where(code =>
+                !string.IsNullOrWhiteSpace(code.NumericValue) &&
+                !string.IsNullOrWhiteSpace(code.BarcodeDataUrl)));
+
+            savedCodeGroups.Clear();
+            var indexedGroups = savedCodes
+                .GroupBy(code => string.IsNullOrWhiteSpace(code.GroupId)
+                    ? $"single:{code.NumericValue}"
+                    : $"group:{code.GroupId}");
+
+            foreach (var group in indexedGroups)
+            {
+                savedCodeGroups.Add(new SavedCodeGroup(group));
+            }
+        }
+        catch (JSException)
+        {
+            savedCodes.Clear();
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task DeleteCodeAsync(string numericValue)
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("codeSaverSavedCodes.deleteCode", numericValue);
+            await LoadSavedCodesAsync();
+        }
+        catch (JSException ex)
+        {
+            Console.WriteLine($"Error al borrar el codi: {ex.Message}");
+        }
+    }
+
+    private async Task DeleteAllCodesAsync()
+    {
+        if (await JS.InvokeAsync<bool>("confirm", "Estàs segur que vols borrar tots els codis guardats?"))
+        {
+            try
+            {
+                await JS.InvokeVoidAsync("codeSaverSavedCodes.deleteAllCodes");
+                await LoadSavedCodesAsync();
+            }
+            catch (JSException ex)
+            {
+                Console.WriteLine($"Error al borrar tots els codis: {ex.Message}");
+            }
+        }
+    }
+
+    private static string FormatSavedDate(string? savedAt)
+    {
+        return DateTime.TryParse(savedAt, out var date)
+            ? date.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+            : "Data no disponible";
+    }
+
+    private sealed class SavedCodeItem
+    {
+        public string NumericValue { get; set; } = string.Empty;
+
+        public string BarcodeDataUrl { get; set; } = string.Empty;
+
+        public string? SavedAt { get; set; }
+
+        public string? GroupId { get; set; }
+    }
+
+    private sealed class SavedCodeGroup : List<SavedCodeItem>
+    {
+        public SavedCodeGroup(IEnumerable<SavedCodeItem> codes) : base(codes) { }
+    }
+}
